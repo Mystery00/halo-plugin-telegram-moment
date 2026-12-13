@@ -1,8 +1,8 @@
 # 发布与应用市场提交
 
-本文件是仓库发布清单，不能替代平台审核。GitHub **v1.1.0 已发布**，显示名称为 **Telegram 瞬间同步**，内部插件 ID 保持 `telegram-moment`。应用市场首次审核未通过，本轮补齐许可证资料和运行截图，不改许可证、不创建新 Release，也不自动重新提交审核。真实 app-id 待记录，CI/CD 保持 `skip-appstore-release: true`。填写材料见 [应用市场资料](appstore.md)，本轮整改见 [重新提交清单](appstore-resubmission.md)。
+**Telegram 瞬间同步** 已在 [Halo 应用市场](https://www.halo.run/store/apps/app-sduzcitl) 上架。市场应用 ID 为 `app-sduzcitl`，插件内部 ID 为 `telegram-moment`。首次上架资料见 [应用市场资料](appstore.md) 和 [重新提交清单](appstore-resubmission.md)。
 
-本轮已完成的本地构建、兼容性与安全验证见 [验证记录](plans/2026-10-26-store-release-validation.md)。下列清单用于每次正式发布时复核。
+本地验证见 [首次发布记录](plans/2026-10-26-store-release-validation.md) 和 [1.1.1 验证记录](plans/2026-12-13-1.1.1-dependencies.md)。下列清单用于每次正式发布时复核。
 
 ## 构建与版本
 
@@ -22,7 +22,7 @@ Get-FileHash build/libs/plugin-telegram-moment-1.1.1.jar -Algorithm SHA256
 - [ ] 在最低支持版本和当前稳定 Halo 中安装；安装瞬间依赖，检查启停、配置、管理权限和卸载。
 - [ ] 检查 Secret 迁移、无效引用和公网 HTTPS 代理；参考本轮验证记录，区分模拟协议与真实 Telegram 验证。
 - [ ] 整理 [版本说明](../CHANGELOG.md)，确认 README、隐私说明、兼容性和截图与实际版本一致。
-- [ ] 手动创建版本 tag 和 GitHub Release。CD 会再次完整验证后上传构建产物；失败时不得手动绕过检查。
+- [ ] 确认发布标签指向包含最新工作流的提交。发布 GitHub Release 后分别核对 GitHub 附件、市场版本和市场 README。
 
 ## 首次上架
 
@@ -32,15 +32,12 @@ Get-FileHash build/libs/plugin-telegram-moment-1.1.1.jar -Algorithm SHA256
 4. 上传真实页面截图到商店的**截图字段**：1.1.0 使用 [运行状态页](screenshots/v1.1.0/runtime-status.png) 和 [插件配置页](screenshots/v1.1.0/plugin-configuration.png)，采集说明见 [截图记录](screenshots/v1.1.0/README.md)。公开前复查敏感信息；不以旧图、封面或设计稿替代当前运行截图。
 5. 完成人工代码审查和主要功能路径验证，核对资料、截图及外链后提交审核。被驳回后按要求修改并重新提交，确认新审核快照包含修正；仓库检查通过不代表商店表单已更新或市场审核通过。
 
-## 首次审核通过后启用自动同步
+## 自动同步应用市场与 README
 
-在 GitHub Actions 仓库 Secret 中保存 `HALO_PAT`，只授予市场发布所需权限。在 `.github/workflows/cd.yaml` 的 `cd` job 设置真实 `app-id`，将 `skip-appstore-release` 改为 `false`，并添加：
+在 Halo 官网为个人令牌勾选「应用市场开发者」下的「版本管理」和「同步 GitHub README」，将令牌保存为 GitHub Actions 仓库密钥 `HALO_PAT`。不要把令牌写入仓库。仅确认密钥存在无法验证权限或有效期。
 
-```yaml
-    secrets:
-      halo-pat: ${{ secrets.HALO_PAT }}
-```
+[CD 工作流](../.github/workflows/cd.yaml) 在 GitHub Release 发布时触发。通过版本校验和完整构建后，工作流将制品上传到 GitHub 和 Halo 应用市场，市场版本发布后再从应用绑定的公开 GitHub 仓库同步 README。普通推送不会触发市场同步。
 
-不要把 PAT、Bot Token 或占位应用 ID 写入仓库。预发布渠道、审核规则与 Token 权限以平台当前说明为准，启用前重新核对。
+如果 README 同步失败，工作流会报错，但已发布的市场版本不会回滚。先检查市场上的版本、仓库地址和令牌权限，再单独补同步 README，避免重复发布。
 
 依据：[官方发布流程](https://docs.halo.run/developer-guide/app-store/publish-app)、[审核指南](https://docs.halo.run/developer-guide/app-store/app-review-guidelines)、[发布检查清单](https://docs.halo.run/developer-guide/plugin/release-checklist)、[工作流 v5.0.1](https://github.com/halo-sigs/reusable-workflows/tree/v5.0.1)。

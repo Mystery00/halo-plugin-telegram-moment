@@ -1,6 +1,6 @@
 # 应用市场上架资料（1.1.0）
 
-GitHub v1.1.0 已发布，应用市场首次审核因许可证字段为空和缺少截图而未通过。应用已由用户创建，真实 app-id 尚未记录到仓库。本文是维护者填写资料的清单，不作为市场 README 全文；本轮整改与人工确认项见 [重新提交清单](appstore-resubmission.md)。
+1.1.0 已在 GitHub 和 Halo 应用市场发布。本文保留首次上架资料，首次审核后的整改记录见 [重新提交清单](appstore-resubmission.md)。后续版本按 [发布清单](releasing.md) 操作。
 
 ## 插件描述（可直接填写）
 
@@ -12,7 +12,7 @@ GitHub v1.1.0 已发布，应用市场首次审核因许可证字段为空和缺
 
 README 包含功能、使用条件、安装配置、命令、常见问题及必要隐私和升级提醒。代理细节和数据保留移至 [使用说明](usage.md)，构建和集成测试移至 [开发文档](development.md)。
 
-市场同步读取 GitHub 上已推送的 README；每次更新文案并推送后，需在市场刷新同步。本文中的本地验证、SHA-256 和发布待办无需粘贴到市场介绍。
+CD 在市场版本发布后自动同步公开仓库的 README。仅更新文案而不发版时，可在市场手动刷新同步。本文中的本地验证、SHA-256 和发布待办无需粘贴到市场介绍。
 
 ## 基本信息
 
@@ -20,7 +20,8 @@ README 包含功能、使用条件、安装配置、命令、常见问题及必�
 | --- | --- |
 | 应用名称 | Telegram 瞬间同步 |
 | 类型 | Halo 插件 |
-| 插件内部 ID | `telegram-moment`（不是市场 app-id） |
+| 市场应用 ID | [`app-sduzcitl`](https://www.halo.run/store/apps/app-sduzcitl) |
+| 插件内部 ID | `telegram-moment` |
 | 首次市场版本 | `1.1.0` |
 | 作者 | Mystery0 |
 | 许可证 | GPL-3.0（须在商店资料中单独填写，不能留空） |
@@ -60,11 +61,8 @@ Logo 已更新为 [PNG 图标](../src/main/resources/logo.png)，插件配置使
 
 两张均为真实页面截图，详细版本、时间和隐私处理见 [截图说明](screenshots/v1.1.0/README.md)。许可字段填写说明及素材来源见 [许可证说明](license.md)。
 
-## 市场重新提交前待办
+## 后续维护
 
-- 记录用户创建的真实 `app-…` ID，不使用内部插件 ID 或虚构占位值代替。
-- 在商店填写 GPL-3.0 并上传本轮两张运行截图，检查保存后的字段与预览。Logo 与封面图本轮不改动。
+- 更新市场资料时核对 GPL-3.0 许可证和运行截图，检查保存后的字段与预览。
 - 处理集成测试旧断言问题并完成剩余验收，见 [本地验证记录](plans/2026-10-27-pr1-windows-validation.md)。用户确认配置页面没有问题，不等于市场审核或所有运行边界已通过。
-- 本次保留 `.github/workflows/cd.yaml` 的 `skip-appstore-release: true`，不创建新 tag、Release，也不自动重新提交市场审核。
-- 如后续授权自动发布，再配置真实 app-id；由用户在 GitHub Actions Secret 中保存最小权限 `HALO_PAT`，不要在聊天或仓库中粘贴 PAT。
-- 完整发布流程见 [发布清单](releasing.md)，版本审核和正式发布另行执行。
+- 发布前按 [发布清单](releasing.md) 核对 `HALO_PAT` 的版本管理与 README 同步权限。

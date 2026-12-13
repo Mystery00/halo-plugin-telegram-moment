@@ -46,5 +46,8 @@ jobs:
       pnpm-version: "10.34.10"
       node-version: "24.24.0"
       java-version: "21"
-      # 首次审核通过后，按 docs/releasing.md 配置应用 ID 和 HALO_PAT。
-      skip-appstore-release: true
+      app-id: app-sduzcitl
+      skip-appstore-release: false
+      sync-github-readme: true
+    secrets:
+      halo-pat: ${{ secrets.HALO_PAT }}
