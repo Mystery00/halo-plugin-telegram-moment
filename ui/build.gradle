@@ -35,7 +35,7 @@ tasks.named('assemble') {
 node {
     // 使用 CI 或 Docker 已准备好的 Node 24 与 pnpm，禁止隐式下载 Node 18。
     download = false
-    pnpmVersion = '10.12.4'
+    pnpmVersion = '10.34.10'
 }
 
 tasks.named('pnpmInstall') {

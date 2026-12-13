@@ -7,12 +7,12 @@
 在仓库根目录的 Windows PowerShell 中执行：
 
 ```powershell
-wsl --exec bash scripts/build.sh '-Pversion=1.1.0'
+wsl --exec bash scripts/build.sh '-Pversion=1.1.1'
 ```
 
 编译、测试和启动使用 WSL 中的 Docker，不在 Windows 宿主机直接运行 Gradle、Node 开发服务器或 Halo。
 
-构建脚本在同一容器中使用 Java 21、Node 24、pnpm 10.12.4 和 Gradle Wrapper 8.14.6，执行完整 `clean build`，包含后端测试、前端测试、类型检查和打包。依赖缓存保存在 Docker 卷内，最终 JAR 位于 `build/libs/`。
+构建脚本在同一容器中使用 Java 21、Node 24.24.0、pnpm 10.34.10 和 Gradle Wrapper 8.14.9，执行完整 `clean build`，包含后端测试、前端测试、类型检查和打包。依赖缓存保存在 Docker 卷内，最终 JAR 位于 `build/libs/`。
 
 省略 `-Pversion` 时使用 `gradle.properties` 中的开发版本。正式安装包通过参数注入版本，构建本身不会创建 Git tag 或发布 Release。注意 PowerShell 中需给 `-Pversion=…` 加引号。
 

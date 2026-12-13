@@ -6,11 +6,11 @@
 
 ## 构建与版本
 
-使用 Java 21、Node 24、pnpm 10.12.4 和仓库 Gradle Wrapper 8.14.6。WSL Docker 与 Actions 均执行完整 `clean build`，包括 Java 测试、UI 测试、类型检查和打包。DevTools 使用 0.6.2；运行 API 基线保留 Halo 2.22.11，避免引入模板的 SNAPSHOT。
+使用 Java 21、Node 24.24.0、pnpm 10.34.10 和仓库 Gradle Wrapper 8.14.9。WSL Docker 与 Actions 均执行完整 `clean build`，包括 Java 测试、UI 测试、类型检查和打包。DevTools 使用 0.9.0；运行 API 基线保留 Halo 2.22.11，避免引入模板的 SNAPSHOT。
 
 ```powershell
-wsl --exec bash /mnt/d/IdeaProjects/halo-plugin-telegram-moment/scripts/build.sh '-Pversion=1.1.0'
-Get-FileHash build/libs/plugin-telegram-moment-1.1.0.jar -Algorithm SHA256
+wsl --exec bash /mnt/d/IdeaProjects/halo-plugin-telegram-moment/scripts/build.sh '-Pversion=1.1.1'
+Get-FileHash build/libs/plugin-telegram-moment-1.1.1.jar -Algorithm SHA256
 ```
 
 版本参数必须加引号，避免 Windows PowerShell 拆分参数。日常构建默认 SNAPSHOT；发布通过 `-Pversion` 注入版本，不修改源文件。发布 tag 支持 `v1.0.0`、`1.0.0`、`v1.0.0-rc.1` 等，预发布仅接受 alpha/beta/rc 数字序号。

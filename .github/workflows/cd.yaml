@@ -32,8 +32,8 @@ jobs:
       contents: read
     with:
       ui-path: "ui"
-      pnpm-version: "10.12.4"
-      node-version: "24"
+      pnpm-version: "10.34.10"
+      node-version: "24.24.0"
       java-version: "21"
       build-args: "-Pversion=${{ needs.prepare.outputs.version }}"
   cd:
@@ -43,8 +43,8 @@ jobs:
       contents: write
     with:
       ui-path: "ui"
-      pnpm-version: "10.12.4"
-      node-version: "24"
+      pnpm-version: "10.34.10"
+      node-version: "24.24.0"
       java-version: "21"
       # 首次审核通过后，按 docs/releasing.md 配置应用 ID 和 HALO_PAT。
       skip-appstore-release: true

@@ -46,10 +46,10 @@ wsl --exec bash scripts/build.sh
 正式版本构建：
 
 ```powershell
-wsl --exec bash scripts/build.sh '-Pversion=1.0.0'
+wsl --exec bash scripts/build.sh '-Pversion=1.1.1'
 ```
 
-脚本构建 `telegram-moment-build:local` 镜像，在同一容器内使用 Java 21、Node 24、pnpm 10.12.4 和 Gradle Wrapper 执行 `clean build`。包含后端测试、前端测试、类型检查和打包；产物位于 `build/libs/`。PowerShell 中给 `-Pversion=…` 加引号。未指定正式版本时使用 `gradle.properties` 中的开发版本。
+脚本构建 `telegram-moment-build:local` 镜像，在同一容器内使用 Java 21、Node 24.24.0、pnpm 10.34.10 和 Gradle Wrapper 执行 `clean build`。包含后端测试、前端测试、类型检查和打包；产物位于 `build/libs/`。PowerShell 中给 `-Pversion=…` 加引号。未指定正式版本时使用 `gradle.properties` 中的开发版本。
 
 已有构建镜像时，可以在 **WSL 的仓库根目录**针对后端做较小范围的验证；替换 `--tests` 后面的测试类选择器：
 
