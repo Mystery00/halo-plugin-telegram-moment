@@ -46,16 +46,11 @@ class ContentBuilderTest {
     }
 
     @Test
-    void hashtag_extractedToTagsAndRenderedAsLink() {
-        TestEntity entity = TestEntity.builder()
-                .type("hashtag")
-                .offset(0)
-                .length(5) // "#java"
-                .build();
-        ContentResult r = ContentBuilder.build("#java 绀轰緥", List.of(entity));
-        assertThat(r.tags()).containsExactly("java");
-        assertThat(r.html()).contains("<a class=\"tag\"");
-        assertThat(r.html()).contains("#java");
+    void hashtagLinkUsesTagNameWithoutTheHashAddedByMoments() {
+        var entity = TestEntity.builder().type("hashtag").offset(0).length(7).build();
+        var result = ContentBuilder.build("#openai 有时候 # 只是符号", List.of(entity));
+        assertThat(result.tags()).containsExactly("openai");
+        assertThat(result.html()).isEqualTo("<p><a class=\"tag\" href=\"?tag=openai\">openai</a> 有时候 # 只是符号</p>");
     }
 
     @Test
@@ -149,12 +144,10 @@ class ContentBuilderTest {
 
     @Test
     void emojiBeforeEntity_utf16OffsetCorrect() {
-        // "馃榾" 鏄?U+1F600锛屽崰 2 涓?UTF-16 code unit
-        // 鏂囨湰锛?馃榾 #java" 鈫?#java 鐨?UTF-16 offset 涓?3
-        TestEntity entity = TestEntity.builder()
-                .type("hashtag").offset(3).length(5).build();
-        ContentResult r = ContentBuilder.build("馃榾 #java", List.of(entity));
+        var entity = TestEntity.builder().type("hashtag").offset(3).length(5).build();
+        var bold = TestEntity.builder().type("bold").offset(9).length(2).build();
+        var r = ContentBuilder.build("😀 #java 示例", List.of(entity, bold));
         assertThat(r.tags()).containsExactly("java");
-        assertThat(r.html()).contains("#java");
+        assertThat(r.html()).isEqualTo("<p>😀 <a class=\"tag\" href=\"?tag=java\">java</a> <strong>示例</strong></p>");
     }
 }

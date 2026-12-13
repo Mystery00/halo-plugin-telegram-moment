@@ -22,7 +22,7 @@ class PublicationTemplateTest {
         var content = PublicationTemplate.build(message, message, settings);
 
         assertThat(content.html()).startsWith("<p>&lt;b&gt;前言&lt;/b&gt;</p><p>#prefix</p><p>😀 ")
-            .contains("<strong>hello</strong>", "<a class=\"tag\" href=\"?tag=daily\">#daily</a>")
+            .contains("<strong>hello</strong>", "<a class=\"tag\" href=\"?tag=daily\">daily</a>")
             .endsWith("<p>结语 &amp; &lt;script&gt;alert(1)&lt;/script&gt;</p>")
             .doesNotContain("<b>", "<script>", "?tag=prefix");
         assertThat(content.raw()).isEqualTo("<b>前言</b>\n#prefix\n\n😀 hello #daily\n\n结语 & <script>alert(1)</script>");

@@ -13,7 +13,7 @@ import java.util.List;
 /** 按 UTF-16 区间渲染实体；跨区间格式通过关闭和重新打开标签处理。 */
 public final class ContentBuilder {
     private ContentBuilder() { }
-    private record Span(int start, int end, String open, String close) { }
+    private record Span(int start, int end, String open, String close, boolean omitLeadingHash) { }
 
     public static ContentResult build(String text, List<?> entities) {
         return build(text, new ObjectMapper().<JsonNode>valueToTree(entities));
@@ -34,6 +34,7 @@ public final class ContentBuilder {
                 if (splitSurrogate(text, start) || splitSurrogate(text, end)) continue;
                 String raw = text.substring(start, end);
                 String open = "", close = "";
+                boolean omitLeadingHash = false;
                 switch (entity.path("type").asText()) {
                     case "bold" -> { open = "<strong>"; close = "</strong>"; }
                     case "italic" -> { open = "<em>"; close = "</em>"; }
@@ -42,7 +43,8 @@ public final class ContentBuilder {
                     case "code" -> { open = "<code>"; close = "</code>"; }
                     case "pre" -> { open = "<pre><code>"; close = "</code></pre>"; }
                     case "hashtag" -> {
-                        String tag = raw.startsWith("#") ? raw.substring(1) : raw;
+                        omitLeadingHash = raw.startsWith("#");
+                        String tag = omitLeadingHash ? raw.substring(1) : raw;
                         if (!tag.isBlank()) {
                             tags.add(tag);
                             open = "<a class=\"tag\" href=\"?tag="
@@ -56,7 +58,7 @@ public final class ContentBuilder {
                     }
                     default -> { }
                 }
-                if (!open.isEmpty()) spans.add(new Span(start, end, open, close));
+                if (!open.isEmpty()) spans.add(new Span(start, end, open, close, omitLeadingHash));
             }
         }
         spans.sort(Comparator.comparingInt(Span::start).thenComparing(Comparator.comparingInt(Span::end).reversed()));
@@ -65,17 +67,21 @@ public final class ContentBuilder {
         boolean inPre = false;
         for (int i = 0; i < text.length(); i++) {
             var next = new ArrayList<Span>();
-            boolean anchor = false;
+            Span anchor = null;
             for (Span span : spans) {
                 if (span.start <= i && i < span.end) {
-                    if (span.open.startsWith("<a ") && anchor) continue;
-                    anchor |= span.open.startsWith("<a ");
+                    if (span.open.startsWith("<a ")) {
+                        if (anchor != null) continue;
+                        anchor = span;
+                    }
                     next.add(span);
                 }
             }
             var pre = next.stream().filter(s -> s.open.equals("<pre><code>")).findFirst();
             boolean nextPre = pre.isPresent();
             if (nextPre) { next.clear(); next.add(pre.get()); }
+            // 瞬间会为 a.tag 自动显示 #，只跳过实际渲染的话题前缀，保留原文偏移。
+            else if (anchor != null && anchor.omitLeadingHash && i == anchor.start) continue;
             if (inPre != nextPre) {
                 for (int j = active.size() - 1; j >= 0; j--) html.append(active.get(j).close);
                 active = List.of();
